@@ -4,20 +4,20 @@ precios = {"manzanas": 1.50, "platanos": 2.10, "naranjas": 1.20, "kiwis":3.45, "
 
 while True:
 
-    print("--- Menu Fruteria de la Huerta ---")
+    print("\n --- Menu Fruteria de la Huerta ---")
     print("1. Gestion de listas")
     print("2. Consulta de tupla")
     print("3. Gestion de diccionario")
     print("4. Salir del programa")
 
     try:
-        opcion = int(input("Introduce la opcion aqui: "))
+        opcion = int(input("\n Introduce la opcion aqui: "))
 
         match opcion:
             case 1: 
-                print("\n a) Consultar\n b)Añadir\n c)Modificar\n d)Eliminar" )
+                print("\n a) Consultar\n b) Añadir\n c) Modificar\n d) Eliminar" )
 
-                sub = input("Introduce una opcion:").lower()
+                sub = input("\n Introduce una opcion:").lower()
 
                 match sub:
                     case "a":
@@ -40,13 +40,13 @@ while True:
                         productos.remove(productos[indice])
             case 2:
                 print(info_tienda)
-                print(len(info_tienda))
+                print("Longuitud de la tupla: ", len(info_tienda))
                 print(info_tienda[0])
                 print(info_tienda[1])
                 print(info_tienda[2])
                 print(info_tienda[3])
             case 3:
-                print ("\n a) Catalogo completo\n b) Buscar concreta\n c) añadir o actualizar producto")
+                print ("\n a) Catalogo completo \n b) Buscar concreta \n c) añadir o actualizar producto \n d)Eliminar fruta")
 
                 sub = input("Introduce una opcion: ").lower()
 
@@ -64,6 +64,13 @@ while True:
                             precio[fruta]=nuevo
                         elif opcion == "actualizar":
                             print("hola")
+                    case "d":
+                        nombre = input("Que fruta quieres eliminar?: ")
+                        if nombre in precios:
+                            precios.remove(nombre)
+                        else: 
+                            print("no existe")
+
             case 4:
                 print("Saliendo del programa...")
                 break
