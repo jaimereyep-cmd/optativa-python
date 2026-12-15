@@ -1,83 +1,60 @@
-productos = ["manzana", "platanos", "naranjas", "kiwi", "fresas"]
-info_tienda = ["Fruteria de la Huerta", "Calle Mayor 12", "912345678", "2010"]
-precios = {"manzanas": 1.50, "platanos": 2.10, "naranjas": 1.20, "kiwis":3.45, "fresas": 2.80}
+# Sistema de gestion para una fruteria.
 
-while True:
+productos = ["manzanas", "platanos", "naranjas", "kiwis", "fresas"]
 
-    print("\n --- Menu Fruteria de la Huerta ---")
-    print("1. Gestion de listas")
-    print("2. Consulta de tupla")
-    print("3. Gestion de diccionario")
-    print("4. Salir del programa")
+info_tienda = ("Fruteria La Huerta", "Calle Mayor 12", "912345678", 2010)
+
+precios = {"manzanas":1.50, "platanos": 2.10, "naranjas": 1.20, "kiwis": 3.45, "fresas": 2.80}
+
+while True: 
+    print("---Sistema de gestion de la fruteria---")
+    print("1. Gestion de Lista (Productos)")
+    print("2. Consulta de Tupla (Informacion de la Tienda)")
+    print("3. Gestion de Diccionario (Precio por kilo)")
+    print("4. Salir del sistema")
 
     try:
-        opcion = int(input("\n Introduce la opcion aqui: "))
+    
+        opcion = int(input("Introduce una opcion: "))
 
         match opcion:
-            case 1: 
-                print("\n a) Consultar\n b) Añadir\n c) Modificar\n d) Eliminar" )
+           case 1:
+              print("a) Consultar los productos y la cantidad total almacenada")
+              print("b) Agregar producto")
+              print("c) Cambiar producto")
+              print("d) Eliminar producto")
+              
+              sub_opcion = input("Introduce una opcion: ")
 
-                sub = input("\n Introduce una opcion:").lower()
+              match sub_opcion:
 
-                match sub:
-                    case "a":
-                        print(f"Productos : {productos}")
-                    case "b":
-                        nuevo = input("Introduce el nombre del nuevo producto: ")
-                        productos.append(nuevo)
-                        print(f"{nuevo} añadido correctamente")
-                    case "c":
-                        for i, p in enumerate(productos):
-                            print(f"{i}: {p}")
-                        indice = int(input("introduce el indice a modificar: "))
-                        nuevo = input("Nuevo nombre del producto: ")
-                        productos[indice] = nuevo
-                        print("Producto modificado")
-                    case "d":
-                        for i, p in enumerate(productos):
-                            print(f"{i}: {p}")
-                        indice = int(input("Introduce el indice que quieres eliminar: "))
-                        productos.remove(productos[indice])
-            case 2:
-                print(info_tienda)
-                print("Longuitud de la tupla: ", len(info_tienda))
-                print(info_tienda[0])
-                print(info_tienda[1])
-                print(info_tienda[2])
-                print(info_tienda[3])
-            case 3:
-                print ("\n a) Catalogo completo \n b) Buscar concreta \n c) añadir o actualizar producto \n d)Eliminar fruta")
+                 case "a":
+                    print(productos)
+                    print(len(productos))
 
-                sub = input("Introduce una opcion: ").lower()
+                 case "b":
+                    nuevo = input("Introduce el nuevo producto: ")
+                    productos.append(nuevo)
+                 
+                 case "c":
+                    suma = 0
+                    for i, producto in enumerate(productos):
+                       print(i, producto)
 
-                match sub:
-                    case "a":
-                        for f, p in precios.items():
-                            print(f"Productos: {f}, Precios: {p}")
-                    case "b":
-                        busqueda = input("Que fruta buscas?: ")
-                        print(precios[busqueda])
-                    case "c":
-                        opcion = input("Que vas a hacer? Añadir o Actualizar").lower
-                        if opcion == "añadir":
-                            nuevo = input("Introduce el nombre de la nueva fruta:")
-                            precio[fruta]=nuevo
-                        elif opcion == "actualizar":
-                            print("hola")
-                    case "d":
-                        nombre = input("Que fruta quieres eliminar?: ")
-                        if nombre in precios:
-                            precios.remove(nombre)
-                        else: 
-                            print("no existe")
+                    i = int(input("Introduce el indice del producto que quieres cambiar: "))
+                    nuevo = input("Introduce el nuevo producto: ")
+                    productos[i] = nuevo
 
-            case 4:
-                print("Saliendo del programa...")
-                break
-            case _:
-                print("Opcion no valida.")
+                 case d:
+                    for i, producto in enumerate(productos):
+                       print(i, producto)
+                    i = int(input("indice que se quiere eliminar: "))
+                    del productos[i]
+           
+           case 4:
+              break
 
-    except ValueError:
-        print("Error. Introduce un valor valido")
-    except IndexError:
-        print("Error. Ese indice no existe en la lista")
+    except:
+       ValueError("Error: Valor invalido")
+       IndexError("Error: caracter no esperado")
+
