@@ -63,9 +63,26 @@ while True:
               print("En este indice tenemos: ", info_tienda[i])
 
            case 3:
-              print
+              print("a) Consultar catalogo completo")
+              print("b) Ver solo los nombres o precios")
+              print("c) Añadir o cambiar una fruta")
+              print("d) Eliminar una fruta")
+
+              sub_opcion = input("Introduce una opcion: ")
+              match sub_opcion:
+                 case "a":
+                    print(precios)
+                 case "b":
+                    print(precios.keys())
+                    print(precios.values())
+                 case "c":
+                    decision = input("Actualizar o añadir?: (update/add)")
+                    if decision == "update" :
+                        print("Que quieres cambiar?")
+           
            case 4:
               break
+           
            case _:
                 print("opcion no valida")
 
